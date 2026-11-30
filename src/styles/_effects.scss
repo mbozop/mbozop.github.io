@@ -1,0 +1,81 @@
+// Technology grid
+
+.tech-grid {
+  background-image:
+    linear-gradient(
+      rgb(84 232 221 / 5%) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgb(84 232 221 / 5%) 1px,
+      transparent 1px
+    );
+
+  background-size: 32px 32px;
+}
+
+// Ambient lighting
+
+.ambient-glow {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+
+    z-index: -1;
+    pointer-events: none;
+
+    background: radial-gradient(
+      ellipse at 50% 50%,
+      rgb(84 232 221 / 8%),
+      transparent 70%
+    );
+  }
+}
+
+// Dot pattern
+
+.dot-pattern {
+  background-image: radial-gradient(
+    rgb(84 232 221 / 18%) 1px,
+    transparent 1px
+  );
+
+  background-size: 18px 18px;
+}
+
+// Highlighted text
+
+.text-glow {
+  color: var(--color-accent);
+
+  text-shadow:
+    0 0 12px rgb(84 232 221 / 25%);
+}
+
+// Decorative gradient divider
+
+.tech-divider {
+  width: 100%;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-border),
+    var(--color-accent),
+    var(--color-border),
+    transparent
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-card:hover,
+  .btn:active {
+    transform: none;
+  }
+}

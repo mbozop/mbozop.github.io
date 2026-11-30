@@ -1,29 +1,191 @@
-<main class="min-h-screen bg-[#0B0E14] flex items-center justify-center">
-  <div class="text-center p-8">
+<main class="container-page section">
 
-    <p class="font-mono text-[#54E8DD] text-sm tracking-widest mb-4">
-      SYSTEM INITIALIZED // 01
-    </p>
+  <!-- Typography -->
 
-    <h1 class="text-6xl font-bold text-white mb-4">
-      Portfolio<span class="text-[#54E8DD]">.</span>
-    </h1>
+  <p class="section-label mb-6">
+    DESIGN SYSTEM // 02
+  </p>
 
-    <p class="text-slate-400 text-lg">
-      Angular + TypeScript + Tailwind CSS
-    </p>
+  <h1 class="mb-6">
+    Portfolio<span class="text-accent">.</span>
+  </h1>
 
-    <div class="mt-8 inline-flex items-center gap-2 rounded-lg
-                border border-[#54E8DD]/30 px-4 py-2">
+  <h2 class="mb-4">
+    Technology with purpose.
+  </h2>
 
-      <span class="h-2 w-2 rounded-full bg-[#54E8DD] animate-pulse">
-      </span>
+  <p class="text-secondary max-w-xl mb-8">
+    Construyo soluciones tecnológicas, automatizo
+    procesos y conecto sistemas para generar impacto real.
+  </p>
 
-      <span class="font-mono text-sm text-[#54E8DD]">
-        All systems operational
-      </span>
+  <div class="status-indicator">
+    <span class="status-dot" aria-hidden="true"></span>
+    ALL SYSTEMS OPERATIONAL
+  </div>
 
+  <!-- Color palette -->
+
+  <div class="grid grid-cols-2 sm:grid-cols-5 gap-4 mt-12">
+
+    @for (color of [
+      '#0B0E14',
+      '#141A23',
+      '#263342',
+      '#54E8DD',
+      '#F1F5F9'
+    ]; track color) {
+
+      <div>
+        <div
+          class="h-24 rounded-lg border border-slate-700"
+          [style.background-color]="color">
+        </div>
+
+        <p class="font-technical text-xs mt-2">
+          {{ color }}
+        </p>
+      </div>
+
+    }
+
+  </div>
+
+  <div class="tech-divider my-16"></div>
+
+  <!-- Buttons -->
+
+  <p class="section-label mb-4">
+    01 // BUTTONS
+  </p>
+
+  <h2 class="mb-6">Botones</h2>
+
+  <div class="flex flex-wrap gap-4">
+    <button type="button" class="btn btn-primary">
+      Ver proyectos
+    </button>
+
+    <button type="button" class="btn btn-outline">
+      Descargar CV
+    </button>
+
+    <button type="button" class="btn btn-ghost">
+      Conocer más
+    </button>
+
+    <button type="button" class="btn btn-primary" disabled>
+      Deshabilitado
+    </button>
+  </div>
+
+  <div class="tech-divider my-16"></div>
+
+  <!-- Cards -->
+
+  <p class="section-label mb-4">
+    02 // CARDS
+  </p>
+
+  <h2 class="mb-6">Áreas de especialización</h2>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+    <article class="tech-card">
+      <div class="tech-card-icon" aria-hidden="true">
+        &lt;/&gt;
+      </div>
+
+      <h3 class="tech-card-title">
+        Desarrollo Backend
+      </h3>
+
+      <p class="tech-card-description">
+        Servicios robustos, escalables y bien estructurados.
+      </p>
+
+      <div class="flex flex-wrap gap-2 mt-6">
+        <span class="tech-tag">Python</span>
+        <span class="tech-tag">Go</span>
+        <span class="tech-tag">FastAPI</span>
+      </div>
+    </article>
+
+    <article class="tech-card">
+      <div class="tech-card-icon" aria-hidden="true">
+        RPA
+      </div>
+
+      <h3 class="tech-card-title">
+        Automatización
+      </h3>
+
+      <p class="tech-card-description">
+        Optimización de procesos y reducción de tareas manuales.
+      </p>
+
+      <div class="flex flex-wrap gap-2 mt-6">
+        <span class="tech-tag">Python</span>
+        <span class="tech-tag">RPA</span>
+        <span class="tech-tag">Docker</span>
+      </div>
+    </article>
+
+    <article class="tech-card">
+      <div class="tech-card-icon" aria-hidden="true">
+        API
+      </div>
+
+      <h3 class="tech-card-title">
+        Integración de Sistemas
+      </h3>
+
+      <p class="tech-card-description">
+        Conexión y orquestación entre plataformas y servicios.
+      </p>
+
+      <div class="flex flex-wrap gap-2 mt-6">
+        <span class="tech-tag">REST</span>
+        <span class="tech-tag">SQL</span>
+        <span class="tech-tag">CI/CD</span>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="tech-divider my-16"></div>
+
+  <!-- Background effects -->
+
+  <p class="section-label mb-4">
+    03 // VISUAL EFFECTS
+  </p>
+
+  <h2 class="mb-6">Fondos tecnológicos</h2>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+    <div class="tech-card tech-grid min-h-48">
+      <h3 class="tech-card-title">Tech Grid</h3>
+      <p class="tech-card-description">
+        Cuadrícula tecnológica.
+      </p>
+    </div>
+
+    <div class="tech-card ambient-glow min-h-48">
+      <h3 class="tech-card-title">Ambient Glow</h3>
+      <p class="tech-card-description">
+        Iluminación ambiental.
+      </p>
+    </div>
+
+    <div class="tech-card dot-pattern min-h-48">
+      <h3 class="tech-card-title">Dot Pattern</h3>
+      <p class="tech-card-description">
+        Patrón de puntos.
+      </p>
     </div>
 
   </div>
+
 </main>
