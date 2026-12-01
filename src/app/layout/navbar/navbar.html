@@ -1,1 +1,69 @@
-<p>navbar works!</p>
+<header class="navbar">
+  <nav class="navbar-container container-page" aria-label="Navegación principal">
+    <!-- Personal brand -->
+
+    <a href="#home" class="navbar-brand" aria-label="Matías - Inicio" (click)="navigateTo('home')">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m8 6-6 6 6 6" />
+        <path d="m16 6 6 6-6 6" />
+        <path d="m14 4-4 16" />
+      </svg>
+
+      <span>Matías<span class="text-accent">.</span></span>
+    </a>
+
+    <!-- Desktop navigation -->
+
+    <div class="navbar-links">
+      @for (item of navigationItems; track item.id) {
+      <a [attr.href]="'#' + item.id" [class.active]="activeSection() === item.id" [attr.aria-current]="
+            activeSection() === item.id ? 'location' : null
+            " (click)="navigateTo(item.id)">
+        {{ item.label }}
+      </a>
+      }
+    </div>
+
+    <!-- Language selector preview -->
+
+    <div class="navbar-actions">
+      <div class="language-selector" aria-label="Idioma actual: español">
+        <span class="language-active">ES</span>
+        <span class="language-pending" title="Disponible próximamente">
+          EN
+        </span>
+      </div>
+
+      <!-- Mobile menu -->
+
+      <button type="button" class="menu-toggle" [attr.aria-expanded]="menuOpen()"
+        [attr.aria-label]="menuOpen() ? 'Cerrar menú' : 'Abrir menú'" aria-controls="mobile-navigation"
+        (click)="toggleMenu()">
+        @if (menuOpen()) {
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"
+          aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18" />
+        </svg>
+        } @else {
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        }
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile navigation -->
+
+  <div id="mobile-navigation" class="mobile-navigation" [hidden]="!menuOpen()">
+    @for (item of navigationItems; track item.id) {
+    <a [attr.href]="'#' + item.id" [class.active]="activeSection() === item.id" [attr.aria-current]="
+          activeSection() === item.id ? 'location' : null
+      " (click)="navigateTo(item.id)">
+      {{ item.label }}
+    </a>
+    }
+  </div>
+</header>

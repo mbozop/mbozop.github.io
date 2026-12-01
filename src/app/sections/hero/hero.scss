@@ -1,0 +1,398 @@
+
+// ============================================================================
+// Hero layout
+// ============================================================================
+
+:host {
+  display: block;
+}
+
+.hero {
+  --spotlight-x: 50%;
+  --spotlight-y: 50%;
+  --spotlight-opacity: 0;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+
+  min-height: 100vh;
+  min-height: 100svh;
+
+  padding-top: calc(var(--navbar-height) + var(--space-8));
+  padding-bottom: 6rem;
+}
+
+.hero-container {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+// ============================================================================
+// Background effects
+// ============================================================================
+
+.hero-background {
+  position: absolute;
+  inset: 0;
+
+  z-index: -1;
+  pointer-events: none;
+
+  opacity: 0.75;
+
+  mask-image: radial-gradient(
+    ellipse at 70% 45%,
+    black 10%,
+    transparent 75%
+  );
+}
+
+.hero-spotlight {
+  position: absolute;
+  inset: 0;
+
+  z-index: -1;
+  pointer-events: none;
+
+  opacity: var(--spotlight-opacity);
+
+  background: radial-gradient(
+    500px circle at var(--spotlight-x) var(--spotlight-y),
+    rgb(84 232 221 / 8%),
+    transparent 75%
+  );
+
+  transition: opacity var(--transition-slow);
+}
+
+.hero-wave {
+  position: absolute;
+  inset: auto 0 0;
+
+  z-index: -1;
+  pointer-events: none;
+
+  width: 100%;
+  height: clamp(180px, 32vh, 340px);
+
+  opacity: 0.9;
+
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 30%,
+    black 75%,
+    transparent
+  );
+}
+
+// ============================================================================
+// Main presentation
+// ============================================================================
+
+.hero-greeting {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+
+  padding: 0.5rem 0.8rem;
+
+  color: var(--color-accent);
+  background-color: var(--color-accent-muted);
+
+  border: 1px solid rgb(84 232 221 / 20%);
+  border-radius: var(--radius-sm);
+
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+.hero-name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+
+  margin-block: var(--space-4);
+
+  font-size: clamp(3.75rem, 7vw, 6.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+
+.hero-cursor {
+  display: inline-block;
+
+  width: 2px;
+  height: 0.85em;
+
+  background-color: var(--color-accent);
+  box-shadow: var(--shadow-glow);
+
+  animation: cursor-blink 1.4s step-end 5;
+}
+
+.hero-headline {
+  max-width: 600px;
+  margin-bottom: var(--space-4);
+
+  color: var(--color-text-primary);
+
+  font-family: var(--font-heading);
+  font-size: clamp(1.4rem, 2.3vw, 1.9rem);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.hero-description {
+  max-width: 490px;
+
+  color: var(--color-text-secondary);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+// ============================================================================
+// Main actions and social links
+// ============================================================================
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+
+  margin-top: var(--space-6);
+}
+
+.hero-socials {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+
+  margin-top: var(--space-4);
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 44px;
+    min-height: 44px;
+
+    color: var(--color-text-secondary);
+
+    transition:
+      color var(--transition-normal),
+      transform var(--transition-normal);
+
+    &:hover {
+      color: var(--color-accent);
+      transform: translateY(-2px);
+    }
+  }
+}
+
+// ============================================================================
+// Technology diagram
+// ============================================================================
+
+.hero-visual {
+  display: grid;
+  place-items: center;
+
+  min-width: 0;
+  width: 100%;
+
+  app-tech-diagram {
+    width: 100%;
+  }
+}
+
+// ============================================================================
+// Scroll indicator
+// ============================================================================
+
+.hero-scroll {
+  position: absolute;
+  bottom: var(--space-6);
+  left: 50%;
+  z-index: 3;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+
+  transform: translateX(-50%);
+
+  color: var(--color-text-secondary);
+  font-size: 0.75rem;
+  white-space: nowrap;
+
+  transition: color var(--transition-normal);
+
+  &:hover {
+    color: var(--color-accent);
+  }
+
+  > svg {
+    animation: scroll-arrow 1.8s ease-in-out infinite;
+  }
+}
+
+.scroll-mouse {
+  display: flex;
+  justify-content: center;
+
+  width: 19px;
+  height: 29px;
+  padding-top: 5px;
+
+  border: 1px solid currentColor;
+  border-radius: var(--radius-full);
+
+  span {
+    width: 2px;
+    height: 7px;
+
+    background-color: var(--color-accent);
+    border-radius: var(--radius-full);
+
+    animation: scroll-wheel 1.8s ease-in-out infinite;
+  }
+}
+
+// ============================================================================
+// Animations
+// ============================================================================
+
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes scroll-wheel {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  75%,
+  100% {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+}
+
+@keyframes scroll-arrow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+// ============================================================================
+// Responsive layout — tablets and small screens
+// ============================================================================
+
+@media (max-width: 900px) {
+  .hero {
+    padding-bottom: 7rem;
+  }
+
+  .hero-container {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .hero-visual {
+    justify-content: center;
+
+    app-tech-diagram {
+      max-width: 400px;
+    }
+  }
+
+  .hero-wave {
+    height: 180px;
+    opacity: 0.55;
+  }
+}
+
+// ============================================================================
+// Responsive layout — mobile devices
+// ============================================================================
+
+@media (max-width: 480px) {
+  .hero-name {
+    font-size: 4rem;
+  }
+
+  .hero-actions {
+    gap: var(--space-3);
+
+    .btn {
+      flex: 1 1 auto;
+    }
+  }
+
+  .hero-visual {
+    app-tech-diagram {
+      max-width: 340px;
+    }
+  }
+
+  .hero-wave {
+    height: 140px;
+    opacity: 0.4;
+  }
+}
+
+// ============================================================================
+// Pointer capabilities
+// ============================================================================
+
+@media (hover: none), (pointer: coarse) {
+  .hero-spotlight {
+    display: none;
+  }
+}
+
+// ============================================================================
+// Accessibility — reduced motion
+// ============================================================================
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-spotlight {
+    display: none;
+  }
+
+  .hero-socials a:hover {
+    transform: none;
+  }
+
+  .hero-cursor,
+  .scroll-mouse span,
+  .hero-scroll > svg {
+    animation: none;
+  }
+}
