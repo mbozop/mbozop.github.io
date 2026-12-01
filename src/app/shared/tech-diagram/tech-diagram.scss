@@ -1,0 +1,159 @@
+:host {
+  display: block;
+  width: 100%;
+  max-width: 540px;
+}
+
+.diagram {
+  position: relative;
+  width: 100%;
+}
+
+.diagram-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+// Decorative orbits
+
+.diagram-orbits {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-opacity: 0.12;
+  stroke-width: 1;
+}
+
+// Technology connections
+
+.connection-base {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-opacity: 0.25;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.connection-signal {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  stroke-dasharray: 9 91;
+
+  animation: signal-flow 3s linear infinite;
+}
+
+@keyframes signal-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+// Technology nodes
+
+.diagram-node {
+  transition: filter var(--transition-normal);
+
+  &:hover {
+    filter: drop-shadow(0 0 8px rgb(84 232 221 / 30%));
+
+    .node-background {
+      stroke: var(--color-accent);
+      fill: var(--color-surface-elevated);
+    }
+  }
+}
+
+.node-background {
+  fill: #101f28;
+  stroke: rgb(84 232 221 / 40%);
+  stroke-width: 1;
+
+  transition:
+    fill var(--transition-normal),
+    stroke var(--transition-normal);
+}
+
+.node-icon {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.node-label {
+  fill: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.api-icon {
+  fill: var(--color-accent);
+  stroke: none;
+  font-family: var(--font-mono);
+  font-size: 22px;
+}
+
+// Central node
+
+.core-outline {
+  fill: var(--color-accent-muted);
+  stroke: var(--color-accent);
+  stroke-opacity: 0.15;
+}
+
+.core-background {
+  fill: #10242b;
+  stroke: var(--color-accent);
+  stroke-width: 1.5;
+}
+
+.core-icon {
+  fill: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 39px;
+  font-weight: 500;
+}
+
+.core-label {
+  fill: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+// System status
+
+.diagram-status {
+  display: flex;
+  justify-content: center;
+
+  margin-top: var(--space-2);
+
+  font-size: clamp(0.6rem, 1vw, 0.75rem);
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 480px) {
+  .diagram-status {
+    letter-spacing: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .connection-signal {
+    animation: none;
+    stroke-dasharray: none;
+    opacity: 0.2;
+  }
+}

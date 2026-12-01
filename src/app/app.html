@@ -1,191 +1,35 @@
-<main class="container-page section">
+<app-navbar />
 
-  <!-- Typography -->
+<main>
 
-  <p class="section-label mb-6">
-    DESIGN SYSTEM // 02
-  </p>
+  <app-hero />
 
-  <h1 class="mb-6">
-    Portfolio<span class="text-accent">.</span>
-  </h1>
+  <!-- Temporary section placeholders -->
 
-  <h2 class="mb-4">
-    Technology with purpose.
-  </h2>
+  @for (section of [
+    { id: 'about', title: 'Sobre mí' },
+    { id: 'experience', title: 'Experiencia' },
+    { id: 'projects', title: 'Proyectos' },
+    { id: 'contact', title: 'Contacto' }
+  ]; track section.id) {
 
-  <p class="text-secondary max-w-xl mb-8">
-    Construyo soluciones tecnológicas, automatizo
-    procesos y conecto sistemas para generar impacto real.
-  </p>
+    <section
+      [id]="section.id"
+      class="section container-page"
+    >
+      <div class="tech-divider mb-12"></div>
 
-  <div class="status-indicator">
-    <span class="status-dot" aria-hidden="true"></span>
-    ALL SYSTEMS OPERATIONAL
-  </div>
-
-  <!-- Color palette -->
-
-  <div class="grid grid-cols-2 sm:grid-cols-5 gap-4 mt-12">
-
-    @for (color of [
-      '#0B0E14',
-      '#141A23',
-      '#263342',
-      '#54E8DD',
-      '#F1F5F9'
-    ]; track color) {
-
-      <div>
-        <div
-          class="h-24 rounded-lg border border-slate-700"
-          [style.background-color]="color">
-        </div>
-
-        <p class="font-technical text-xs mt-2">
-          {{ color }}
-        </p>
-      </div>
-
-    }
-
-  </div>
-
-  <div class="tech-divider my-16"></div>
-
-  <!-- Buttons -->
-
-  <p class="section-label mb-4">
-    01 // BUTTONS
-  </p>
-
-  <h2 class="mb-6">Botones</h2>
-
-  <div class="flex flex-wrap gap-4">
-    <button type="button" class="btn btn-primary">
-      Ver proyectos
-    </button>
-
-    <button type="button" class="btn btn-outline">
-      Descargar CV
-    </button>
-
-    <button type="button" class="btn btn-ghost">
-      Conocer más
-    </button>
-
-    <button type="button" class="btn btn-primary" disabled>
-      Deshabilitado
-    </button>
-  </div>
-
-  <div class="tech-divider my-16"></div>
-
-  <!-- Cards -->
-
-  <p class="section-label mb-4">
-    02 // CARDS
-  </p>
-
-  <h2 class="mb-6">Áreas de especialización</h2>
-
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-
-    <article class="tech-card">
-      <div class="tech-card-icon" aria-hidden="true">
-        &lt;/&gt;
-      </div>
-
-      <h3 class="tech-card-title">
-        Desarrollo Backend
-      </h3>
-
-      <p class="tech-card-description">
-        Servicios robustos, escalables y bien estructurados.
+      <p class="section-label mb-4">
+        SECTION // COMING SOON
       </p>
 
-      <div class="flex flex-wrap gap-2 mt-6">
-        <span class="tech-tag">Python</span>
-        <span class="tech-tag">Go</span>
-        <span class="tech-tag">FastAPI</span>
-      </div>
-    </article>
+      <h2>{{ section.title }}</h2>
 
-    <article class="tech-card">
-      <div class="tech-card-icon" aria-hidden="true">
-        RPA
-      </div>
-
-      <h3 class="tech-card-title">
-        Automatización
-      </h3>
-
-      <p class="tech-card-description">
-        Optimización de procesos y reducción de tareas manuales.
+      <p class="text-secondary mt-4">
+        Contenido en desarrollo.
       </p>
+    </section>
 
-      <div class="flex flex-wrap gap-2 mt-6">
-        <span class="tech-tag">Python</span>
-        <span class="tech-tag">RPA</span>
-        <span class="tech-tag">Docker</span>
-      </div>
-    </article>
-
-    <article class="tech-card">
-      <div class="tech-card-icon" aria-hidden="true">
-        API
-      </div>
-
-      <h3 class="tech-card-title">
-        Integración de Sistemas
-      </h3>
-
-      <p class="tech-card-description">
-        Conexión y orquestación entre plataformas y servicios.
-      </p>
-
-      <div class="flex flex-wrap gap-2 mt-6">
-        <span class="tech-tag">REST</span>
-        <span class="tech-tag">SQL</span>
-        <span class="tech-tag">CI/CD</span>
-      </div>
-    </article>
-
-  </div>
-
-  <div class="tech-divider my-16"></div>
-
-  <!-- Background effects -->
-
-  <p class="section-label mb-4">
-    03 // VISUAL EFFECTS
-  </p>
-
-  <h2 class="mb-6">Fondos tecnológicos</h2>
-
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-
-    <div class="tech-card tech-grid min-h-48">
-      <h3 class="tech-card-title">Tech Grid</h3>
-      <p class="tech-card-description">
-        Cuadrícula tecnológica.
-      </p>
-    </div>
-
-    <div class="tech-card ambient-glow min-h-48">
-      <h3 class="tech-card-title">Ambient Glow</h3>
-      <p class="tech-card-description">
-        Iluminación ambiental.
-      </p>
-    </div>
-
-    <div class="tech-card dot-pattern min-h-48">
-      <h3 class="tech-card-title">Dot Pattern</h3>
-      <p class="tech-card-description">
-        Patrón de puntos.
-      </p>
-    </div>
-
-  </div>
+  }
 
 </main>
