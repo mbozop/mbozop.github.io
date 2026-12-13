@@ -10,6 +10,8 @@ import {
 import { TechDiagram } from '../../shared/tech-diagram/tech-diagram';
 import { ParticleWave } from '../../shared/particle-wave/particle-wave';
 
+import { PROFILE } from '../../core/data/profile.data';
+
 @Component({
   selector: 'app-hero',
   imports: [TechDiagram, ParticleWave],
@@ -17,6 +19,7 @@ import { ParticleWave } from '../../shared/particle-wave/particle-wave';
   styleUrl: './hero.scss',
 })
 export class Hero {
+  readonly profile = PROFILE;
   private readonly element = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly ngZone = inject(NgZone);
   private readonly destroyRef = inject(DestroyRef);

@@ -1,1 +1,1 @@
-<p>footer works!</p>
+<footer class="footer"><div class="container-page footer-inner"><p>© {{ year }} {{ profile.fullName }} · Desarrollado con Angular.</p><div class="footer-links">@for (link of profile.socialLinks; track link.platform) { <a [href]="link.url" [attr.target]="link.platform === 'email' ? null : '_blank'" rel="noopener noreferrer">{{ link.label }}</a> }<a href="#home">Volver arriba ↑</a></div></div></footer>

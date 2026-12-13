@@ -1,35 +1,11 @@
 <app-navbar />
-
-<main>
-
+<main id="main-content">
   <app-hero />
-
-  <!-- Temporary section placeholders -->
-
-  @for (section of [
-    { id: 'about', title: 'Sobre mí' },
-    { id: 'experience', title: 'Experiencia' },
-    { id: 'projects', title: 'Proyectos' },
-    { id: 'contact', title: 'Contacto' }
-  ]; track section.id) {
-
-    <section
-      [id]="section.id"
-      class="section container-page"
-    >
-      <div class="tech-divider mb-12"></div>
-
-      <p class="section-label mb-4">
-        SECTION // COMING SOON
-      </p>
-
-      <h2>{{ section.title }}</h2>
-
-      <p class="text-secondary mt-4">
-        Contenido en desarrollo.
-      </p>
-    </section>
-
-  }
-
+  <app-expertise />
+  <app-about />
+  <app-experience />
+  <app-projects />
+  <app-technologies />
+  <app-contact />
 </main>
+<app-footer />

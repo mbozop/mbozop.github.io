@@ -1,0 +1,3 @@
+import type { LocalizedText } from './localized-text.model';
+export type EmploymentType = 'full-time' | 'part-time' | 'internship' | 'freelance' | 'contract' | 'other';
+export interface Experience { readonly id: string; readonly company: string; readonly position: LocalizedText; readonly employmentType: EmploymentType; readonly location?: LocalizedText; readonly startDate: string; readonly endDate: string | null; readonly description: LocalizedText; readonly responsibilities: readonly LocalizedText[]; readonly achievements: readonly LocalizedText[]; readonly technologyIds: readonly string[]; readonly companyUrl?: string; }

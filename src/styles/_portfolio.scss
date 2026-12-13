@@ -1,0 +1,12 @@
+.portfolio-section {
+  padding-block: clamp(2rem, 4vw, 3.5rem);
+}
+.portfolio-section .tech-divider { margin-bottom: var(--space-8); }
+.section-heading { margin-bottom: var(--space-6); }
+.section-heading .section-label { margin-bottom: var(--space-2); }
+.section-heading h2 { margin: 0 0 var(--space-3); }
+.section-heading > p:last-child { max-width: 650px; }
+.portfolio-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+.empty-state p { margin-block: var(--space-3) var(--space-6); }
+@media (max-width: 960px) { .portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .portfolio-grid { grid-template-columns: 1fr; } }

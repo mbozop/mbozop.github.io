@@ -1,1 +1,17 @@
-<p>experience works!</p>
+<section id="experience" class="section container-page portfolio-section" aria-labelledby="experience-title">
+  <div class="tech-divider"></div>
+  <header class="section-heading"><p class="section-label">03 // EXPERIENCE</p><h2 id="experience-title">Experiencia profesional</h2></header>
+  @if (experiences.length) {
+    <ol class="timeline">
+      @for (item of experiences; track item.id) {
+        <li><article class="tech-card"><p class="section-label">{{ formatDate(item.startDate) }} — {{ formatDate(item.endDate) }}</p><h3>{{ item.position.es }}</h3><p class="company">@if (item.companyUrl; as url) { <a [href]="url" target="_blank" rel="noopener noreferrer">{{ item.company }}</a> } @else { {{ item.company }} }</p>@if (item.location; as location) { <p class="experience-location">{{ location.es }}</p> }<p class="text-secondary">{{ item.description.es }}</p>
+          @if (item.responsibilities.length) { <h4>Responsabilidades</h4><ul>@for (entry of item.responsibilities; track $index) { <li>{{ entry.es }}</li> }</ul> }
+          @if (item.achievements.length) { <h4>Logros</h4><ul>@for (entry of item.achievements; track $index) { <li>{{ entry.es }}</li> }</ul> }
+          @if (item.technologyIds.length) { <app-technology-tags [ids]="item.technologyIds" /> }
+        </article></li>
+      }
+    </ol>
+  } @else {
+    <div class="tech-card empty-state"><h3>Trayectoria profesional</h3><p class="text-secondary">Puedes consultar mi experiencia y formación en mi currículum.</p>@if (profile.cvPath; as cv) { <a class="btn btn-outline" [href]="cv" download>Consultar CV</a> }</div>
+  }
+</section>

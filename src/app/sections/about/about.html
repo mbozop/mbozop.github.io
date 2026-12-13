@@ -1,1 +1,10 @@
-<p>about works!</p>
+<section id="about" class="section container-page portfolio-section" aria-labelledby="about-title">
+  <div class="tech-divider"></div>
+  <header class="section-heading"><p class="section-label">02 // ABOUT</p><h2 id="about-title">Sobre mí</h2></header>
+  <div class="about-grid">
+    <div class="about-copy">@for (paragraph of profile.about; track $index) { <p>{{ paragraph.es }}</p> }
+      @if (profile.cvPath; as cv) { <a class="btn btn-outline" [href]="cv" download>Descargar CV</a> }
+    </div>
+    <div class="code-window"><div class="window-bar"><span aria-hidden="true">● ● ●</span><span>profile.json</span></div><pre><code>{{ code }}</code></pre></div>
+  </div>
+</section>

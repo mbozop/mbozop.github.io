@@ -1,1 +1,21 @@
-<p>contact works!</p>
+<section id="contact" class="section container-page portfolio-section" aria-labelledby="contact-title">
+  <div class="tech-divider"></div>
+  <header class="section-heading">
+    <p class="section-label">06 // CONTACT</p>
+    <h2 id="contact-title">¿Trabajamos juntos?</h2>
+  </header>
+  <div class="contact-panel tech-grid">
+    <p class="section-label contact-kicker">LET’S CONNECT</p>
+    <h3>Conversemos sobre tu próximo proyecto.</h3>
+    <p class="text-secondary">Si tienes una oportunidad profesional, un desafío técnico o una idea de colaboración, puedes contactarme a través de estos canales.</p>
+    <div class="contact-links">
+      @for (link of profile.socialLinks; track link.platform) {
+        <a class="btn" [class.btn-primary]="link.platform === 'email'" [class.btn-outline]="link.platform !== 'email'" [href]="link.url" [attr.target]="link.platform === 'email' ? null : '_blank'" rel="noopener noreferrer">
+          {{ link.platform === 'email' ? 'Enviar correo' : link.label }}
+          @if (link.platform !== 'email') { <span aria-hidden="true">↗</span> }
+        </a>
+      }
+      @if (profile.cvPath; as cv) { <a class="btn btn-outline" [href]="cv" download>Descargar CV</a> }
+    </div>
+  </div>
+</section>

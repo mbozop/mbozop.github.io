@@ -1,9 +1,7 @@
 import { Component } from '@angular/core';
-
-@Component({
-  imports: [],
-  selector: 'app-expertise',
-  styleUrl: './expertise.scss',
-  templateUrl: './expertise.html',
-})
-export class Expertise {}
+import { TechnologyTags } from '../../shared/technology-tags/technology-tags';
+import { EXPERTISE } from '../../core/data/expertise.data';
+@Component({ selector: 'app-expertise', imports: [TechnologyTags], templateUrl: './expertise.html', styleUrl: './expertise.scss' })
+export class Expertise {
+  readonly areas = EXPERTISE;
+}

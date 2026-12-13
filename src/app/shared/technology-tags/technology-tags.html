@@ -1,0 +1,5 @@
+<ul aria-label="Tecnologías">
+  @for (technology of technologies(); track technology.id) {
+  <li class="tech-tag"><app-technology-icon [technology]="technology" />{{ technology.name }}</li>
+  }
+</ul>

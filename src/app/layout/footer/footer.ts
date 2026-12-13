@@ -1,9 +1,7 @@
 import { Component } from '@angular/core';
-
-@Component({
-  imports: [],
-  selector: 'app-footer',
-  styleUrl: './footer.scss',
-  templateUrl: './footer.html',
-})
-export class Footer {}
+import { PROFILE } from '../../core/data/profile.data';
+@Component({ selector: 'app-footer', imports: [], templateUrl: './footer.html', styleUrl: './footer.scss' })
+export class Footer {
+  readonly profile = PROFILE;
+  readonly year = new Date().getFullYear();
+}

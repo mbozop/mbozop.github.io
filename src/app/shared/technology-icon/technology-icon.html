@@ -1,0 +1,6 @@
+@if (failedSource() !== technology().icon) {
+<img [src]="technology().icon" alt="" width="40" height="40" loading="lazy" decoding="async"
+  [class.github-icon]="technology().id === 'github'" (error)="failedSource.set(technology().icon)" />
+} @else {
+<span class="fallback" aria-hidden="true" [style.color]="technology().color">{{ technology().name.slice(0, 2) }}</span>
+}

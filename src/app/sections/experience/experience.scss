@@ -1,0 +1,96 @@
+:host {
+  display: block;
+}
+
+.timeline {
+  margin: 0 0 0 var(--space-2);
+  padding: 0 0 0 var(--space-8);
+  list-style: none;
+  border-left: 1px solid var(--color-border);
+}
+
+.timeline>li {
+  position: relative;
+  margin-bottom: var(--space-6);
+}
+
+.timeline>li::before {
+  content: '';
+  position: absolute;
+  left: calc(-1 * var(--space-8) - 6px);
+  top: 25px;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  background: var(--color-background);
+}
+
+.company {
+  color: var(--color-accent);
+  margin-block: var(--space-2);
+}
+
+h4 {
+  margin-top: var(--space-4);
+}
+
+article ul {
+  color: var(--color-text-secondary);
+  padding-left: 1.25rem;
+}
+
+app-technology-tags {
+  display: block;
+  margin-top: var(--space-4);
+}
+
+.experience-location {
+  color: var(--color-text-muted);
+  font-size: .85rem;
+  margin-bottom: var(--space-3);
+}
+
+.timeline>li:last-child {
+  margin-bottom: 0;
+}
+
+.timeline article:hover {
+  transform: none;
+}
+
+@media (max-width: 640px) {
+  .timeline {
+    padding-left: var(--space-4);
+  }
+
+  .timeline>li::before {
+    left: calc(-1 * var(--space-4) - 6px);
+  }
+
+  .timeline article {
+    padding: var(--space-4);
+  }
+}
+
+// Experience list markers
+
+ul {
+  list-style-type: disc;
+  padding-inline-start: 1.25rem;
+  margin-block: var(--space-2);
+
+  li {
+    padding-inline-start: 0.25rem;
+    line-height: 1.65;
+
+    &::marker {
+      color: var(--color-accent);
+      font-size: 0.85em;
+    }
+
+    &+li {
+      margin-top: var(--space-2);
+    }
+  }
+}

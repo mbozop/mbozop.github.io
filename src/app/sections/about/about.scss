@@ -1,0 +1,8 @@
+:host { display: block; }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); align-items: center; }
+.about-copy p { color: var(--color-text-secondary); margin: 0 0 var(--space-4); }
+.code-window { min-width: 0; border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; background: var(--color-surface); }
+.window-bar { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-border); font: .8rem var(--font-mono); color: var(--color-text-secondary); }
+.window-bar span:first-child { color: var(--color-accent); }
+pre { margin: 0; padding: var(--space-6); white-space: pre-wrap; overflow-wrap: anywhere; color: var(--color-accent); font-size: .85rem; }
+@media (max-width: 760px) { .about-grid { grid-template-columns: 1fr; } }

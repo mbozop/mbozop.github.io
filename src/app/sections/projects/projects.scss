@@ -1,0 +1,89 @@
+:host {
+    display: block;
+}
+
+.project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+}
+@media (min-width: 1100px) {
+    .project-grid:has(> .project-card:nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+    .project-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-width: 0;
+}
+
+.project-art,
+.project-image {
+    width: 100%;
+    aspect-ratio: 16 / 6;
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-elevated);
+}
+
+.project-art {
+    display: grid;
+    place-items: center;
+    color: var(--color-accent);
+}
+
+.project-image {
+    object-fit: cover;
+}
+.project-art-document { color: #8fc7ff; }
+.project-art-integration { color: #b7a5ff; }
+
+.project-card ul {
+    padding-left: 1.25rem;
+    margin-block: 0;
+    color: var(--color-text-secondary);
+}
+
+.project-links,
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.project-links {
+    margin-top: auto;
+    padding-top: var(--space-3);
+}
+
+.filters {
+    margin-bottom: var(--space-6);
+}
+
+.selected {
+    background: var(--color-accent-muted);
+}
+
+// Experience list markers
+
+ul {
+  list-style-type: disc;
+  padding-inline-start: 1.25rem;
+  margin-block: var(--space-2);
+
+  li {
+    padding-inline-start: 0.25rem;
+    line-height: 1.65;
+
+    &::marker {
+      color: var(--color-accent);
+      font-size: 0.85em;
+    }
+
+    & + li {
+      margin-top: var(--space-2);
+    }
+  }
+}

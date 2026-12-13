@@ -1,1 +1,25 @@
-<p>technologies works!</p>
+<section id="technologies" class="section container-page portfolio-section" aria-labelledby="technologies-title">
+  <div class="tech-divider"></div>
+  <header class="section-heading">
+    <p class="section-label">05 // TECHNOLOGIES</p>
+    <h2 id="technologies-title">Stack tecnológico</h2>
+    <p class="text-secondary">Lenguajes, frameworks y herramientas de desarrollo.</p>
+  </header>
+  <div class="groups">
+    @for (group of groups; track group.id) {
+      <section class="technology-group" [attr.aria-labelledby]="'technology-group-' + group.id">
+        <h3 class="group-title" [id]="'technology-group-' + group.id">
+          <span class="group-marker" aria-hidden="true">//</span> {{ group.title }}
+        </h3>
+        <ul class="technology-grid">
+          @for (technology of group.technologies; track technology.id) {
+            <li class="technology-card" [style.--technology-color]="technology.color">
+              <app-technology-icon [technology]="technology" />
+              <span>{{ technology.name }}</span>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+  </div>
+</section>

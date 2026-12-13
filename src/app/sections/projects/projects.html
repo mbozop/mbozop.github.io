@@ -1,1 +1,40 @@
-<p>projects works!</p>
+<section id="projects" class="section container-page portfolio-section" aria-labelledby="projects-title">
+  <div class="tech-divider"></div>
+  <header class="section-heading">
+    <p class="section-label">04 // PROJECTS</p>
+    <h2 id="projects-title">Proyectos destacados</h2>
+    <p class="text-secondary">Soluciones y proyectos de software.</p>
+  </header>
+  @if (availableFilters.length > 2) { <div class="filters" role="group" aria-label="Filtrar proyectos">@for (filter of
+    availableFilters; track filter.id) { <button type="button" class="btn btn-outline"
+      [class.selected]="selected() === filter.id" [attr.aria-pressed]="selected() === filter.id"
+      (click)="selected.set(filter.id)">{{ filter.label }}</button> }</div> }
+  <div class="portfolio-grid project-grid">
+    @for (project of projects(); track project.id) {
+    <article class="tech-card project-card">
+      @if (project.image; as image) { <img class="project-image" [src]="image" alt="" loading="lazy" /> } @else { <div
+        class="project-art tech-grid" [class.project-art-document]="project.id === 'cai-check'" [class.project-art-integration]="project.id === 'institutional-platforms'" aria-hidden="true"><svg width="56" height="56" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.2" stroke-linejoin="round">
+          @switch (project.id) {
+            @case ('cai-check') { <path d="M5 3h10l4 4v14H5zM15 3v5h4M8 14l3 3 5-6" /> }
+            @case ('institutional-platforms') { <rect x="8" y="8" width="8" height="8" rx="2"/><path d="M12 8V3M12 16v5M8 12H3M16 12h5"/><circle cx="12" cy="2" r="1"/><circle cx="12" cy="22" r="1"/><circle cx="2" cy="12" r="1"/><circle cx="22" cy="12" r="1"/> }
+            @default { <path d="M3 5h7l2 3h9v12H3zM9 12l-3 3 3 3m6-6 3 3-3 3" /> }
+          }
+        </svg></div> }
+      <p class="section-label">{{ categoryLabels[project.category] }}
+        @if (project.year; as year) { · {{ year }} }
+        @if (statusLabels[project.status]; as status) { · {{ status }} }</p>
+      <h3>{{ project.name.es }}</h3>
+      <p class="text-secondary">{{ project.summary.es }}</p>
+      <p class="text-secondary">{{ project.description.es }}</p>
+      @if (project.highlights.length) { <ul>@for (highlight of project.highlights; track $index) { <li>{{ highlight.es
+          }}</li> }</ul> }
+      @if (project.technologyIds.length) { <app-technology-tags [ids]="project.technologyIds" /> }
+      @if (project.repositoryUrl || project.demoUrl) { <div class="project-links">@if (project.repositoryUrl; as url) { <a class="btn btn-outline" [href]="url"
+          target="_blank" rel="noopener noreferrer">Repositorio <span aria-hidden="true">↗</span></a> } @if
+        (project.demoUrl; as url) { <a class="btn btn-primary" [href]="url" target="_blank"
+          rel="noopener noreferrer">Demostración <span aria-hidden="true">↗</span></a> }</div> }
+    </article>
+    } @empty { <p class="text-secondary">No hay proyectos en esta categoría.</p> }
+  </div>
+</section>
